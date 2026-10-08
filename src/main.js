@@ -8,137 +8,55 @@ const experiences = [
     company: "Partis",
     logo: "/logos/partis.png",
     period: "June 2026 – Present",
-    location: "Remote",
     current: true,
-    details: [
-      "Consulting for Partis on building a new, more engaging homepage experience.",
-      "Leading the integration of a new sportsbook product, including the operational setup behind it.",
-      "Owning the market delivery strategy for the rollout.",
-    ],
   },
   {
     title: "Chief Product Officer",
     company: "Corwyn (by Oddin.gg)",
     logo: "/logos/oddin.png",
     period: "April 2025 – June 2026",
-    location: "Remote",
-    details: [
-      "Leading a team of Product Managers, Scrum teams, and designers across multiple product lines in the esports betting space.",
-      "Integrated AI tools into daily workflows — using Perplexity and Gemini as research assistants, Cursor, Lovable, and Antigravity for rapid prototyping, and Google AI Studio for experimentation.",
-      "Leading an AI transformation across the product organization, targeting 80+% of code delivery through AI agents — redefining how product teams scope, spec, and ship software.",
-      "Developing and executing the product vision and strategy across all B2B product lines — Odds Feed, Sportsbook iFrame, and Engagement Tools.",
-      "Building a culture of ownership, experimentation, and genuine human connection within the product organization.",
-      "Driving cross-functional alignment between engineering, commercial, and operations teams.",
-    ],
-    keyMetrics: [
-      "Implemented Product processes and drafted blueprint for a new sportsbook",
-      "Fast hiring and strong team retention",
-      "Closed 2 commercial deals from the demo of a product still pre-launch",
-    ],
   },
   {
     title: "Chief Product Officer",
     company: "Betswap.gg",
     logo: "/logos/betswap.png",
     period: "Apr 2024 – Apr 2025",
-    location: "Remote",
-    details: [
-      "Led end-to-end product and technology strategy for a blockchain-based iGaming operator.",
-      "Hired and led a team of 15+ developers and designers from zero.",
-      "Defined the product roadmap for a decentralized sports betting platform.",
-    ],
-    keyMetrics: [
-      "Introduced agile practices and delivered a new 3rd party sportsbook integration (GR8) in one month",
-      "Integrated FastTrack (CRM) and Alea (Casino Aggregator)",
-    ],
   },
   {
     title: "Principal Product Manager & People Lead",
     company: "Betsson Group",
     logo: "/logos/betsson.png",
     period: "Sep 2020 – Apr 2024",
-    location: "Malta",
-    details: [
-      "Led the sportsbook product strategy across Betsson's portfolio of 20+ brands.",
-      "Managed and mentored a team of Product Owners, fostering growth and career development.",
-      "Drove the adoption of modern product management practices across the organization.",
-    ],
-    keyMetrics: [
-      "Joined with 2 teams, scaled up to 7 teams",
-      "Grew Sportsbook offering from 300K events/year to over 1.2M events",
-    ],
   },
   {
     title: "Head of Sportsbook",
     company: "BOSS. Gaming Solutions",
     logo: "/logos/boss.svg",
     period: "Nov 2019 – Jan 2021",
-    location: "Malta",
-    details: [
-      "Owned the full sportsbook product lifecycle — from third-party feed integration to front-end experience.",
-      "Managed relationships with key platform providers and negotiated commercial agreements.",
-      "Built and led a cross-functional team of developers, QA engineers, and designers.",
-    ],
-    keyMetrics: [
-      "Launched a new sportsbook on an in-house platform as Head of Operations",
-    ],
   },
   {
     title: "Head of Product",
     company: "Hardball Group / Yourbet",
     logo: "/logos/yourbet.svg",
     period: "Dec 2018 – Nov 2019",
-    location: "Malta",
-    details: [
-      "Defined and delivered the product strategy for a startup sportsbook operation.",
-      "Led end-to-end product development from concept through to market launch.",
-      "Managed a team of developers and designers, shipping weekly releases.",
-    ],
-    keyMetrics: [
-      "Switched sportsbook provider to BetConstruct",
-      "Doubled monthly turnover for the first 3 months after launch",
-    ],
   },
   {
     title: "Product Manager",
     company: "FanLeague",
     logo: "/logos/fanleague.png",
     period: "Dec 2017 – Dec 2018",
-    location: "Malta",
-    details: [
-      "Managed a Fantasy sports product for a rapidly growing startup.",
-      "Drove user engagement through gamification features and community building.",
-    ],
-    keyMetrics: [
-      "Launched a V2 of the community app and reached 30,000 users in 3 months",
-    ],
   },
   {
     title: "Product Owner",
     company: "Betsson Group",
     logo: "/logos/betsson.png",
     period: "Apr 2015 – Dec 2017",
-    location: "Malta",
-    details: [
-      "Owned the sportsbook product backlog for Betsson's flagship brands.",
-      "Worked closely with development teams to deliver iterative improvements to the sportsbook experience.",
-    ],
   },
   {
     title: "Sportsbook Risk Manager",
     company: "Betsson Group",
     logo: "/logos/betsson.png",
     period: "Sep 2011 – Apr 2015",
-    location: "Malta",
-    details: [
-      "Managed sportsbook risk and trading operations across multiple brands.",
-      "Built pricing models and managed live in-play betting risk.",
-      "Transitioned from operations into product management — the rest is history.",
-    ],
-    keyMetrics: [
-      "Traded Champions League and World Cup finals handling over 5M\u20AC in turnover for one event",
-      "Kept a 13%+ trading margin when trading events manually",
-    ],
   }
 ];
 
@@ -197,32 +115,10 @@ const testimonials = [
 ];
 
 // ============ INIT ============
-const initThemeToggle = () => {
-  const toggle = document.getElementById('theme-toggle');
-  localStorage.removeItem('theme');
-  document.documentElement.classList.remove('dark');
-  const savedTheme = 'light';
-
-  document.querySelector('.neo-toggle').classList.add('ready');
-  toggle.addEventListener('change', () => {
-    const isDark = toggle.checked;
-    document.documentElement.classList.toggle('dark', isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  });
-};
-
-const initNavbar = () => {
-  const navbar = document.getElementById('navbar');
-
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-  }, { passive: true });
-};
-
 const initReveal = () => {
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting && !entry.target.classList.contains('exp-hidden')) {
+      if (entry.isIntersecting) {
         entry.target.classList.add('visible');
         obs.unobserve(entry.target);
       }
@@ -235,16 +131,6 @@ const initReveal = () => {
 };
 
 const initInteractions = () => {
-  // Show more experience
-  const expBtn = document.getElementById('show-more-exp');
-  if (expBtn) {
-    expBtn.addEventListener('click', () => {
-      document.querySelectorAll('.exp-hidden').forEach(el => el.classList.remove('exp-hidden'));
-      expBtn.closest('.show-more-wrap').style.display = 'none';
-      window.observeReveals();
-    });
-  }
-
   // Show more testimonials
   const testBtn = document.getElementById('show-more-test');
   if (testBtn) {
@@ -301,15 +187,6 @@ const renderHero = () => `
       <p class="hero-subtitle">
         Building products, growing people, and having a good time doing it. Over a decade in the igaming & sportsbook industry.
       </p>
-
-      <div class="hero-cta-row">
-        <a href="/andrea-spiteri-cv.pdf" download class="btn-f1">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download CV
-        </a>
-        <a href="https://www.linkedin.com/in/andrea-spiteri/" target="_blank" rel="noopener noreferrer" class="btn-f1 btn-f1-outline">
-          Get in Touch <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
 
       <div class="hero-testimonial-banner" aria-label="Testimonial highlights">
         <div class="hero-testimonial-track" id="hero-testimonial-track">
@@ -412,12 +289,12 @@ const renderExperience = () => `
       </div>
 
       <div class="reveal about-text">
-        I lead product teams with a simple conviction: great products are built by empowered people. With over a decade in iGaming and Sportsbook, my approach trades corporate bureaucracy for radical candor and high-trust leadership. I specialise in building resilient cultures where teams have the clarity to execute, the safety to innovate, and the support to lead through turbulence. I hire for character, chemistry and culture. I help my team find their path, feel successful, and enjoy the ride. Relationships are the most important factor in everything I do.
+        I am a Product leader with 15 years in sports betting and iGaming, from the trading floor to CPO. I've led product for B2B and B2C operators across sportsbook, casino and crypto, managed product managers, designers and Scrum teams, and launched products into new regulated markets. Hands-on and AI-native, with a focus on building teams that work well together and deliver.
       </div>
 
       <div class="experience-list">
-        ${experiences.map((exp, i) => `
-          <div class="reveal exp-card ${exp.current ? 'exp-card--current' : ''} ${i >= 3 ? 'exp-hidden' : ''}">
+        ${experiences.map(exp => `
+          <div class="reveal exp-card ${exp.current ? 'exp-card--current' : ''}">
             <div class="exp-info">
               <div class="exp-header">
                 ${exp.logo ? `<img class="exp-logo" src="${exp.logo}" alt="${exp.company}" loading="lazy" />` : ''}
@@ -428,42 +305,11 @@ const renderExperience = () => `
               </div>
               <div class="exp-meta">
                 <span>${exp.period}</span>
-                <span class="exp-meta-sep">|</span>
-                <span>${exp.location}</span>
               </div>
-              <div class="exp-details">
-                ${exp.details.map(d => `
-                  <div class="exp-detail">
-                    <div class="exp-detail-dot"></div>
-                    <span>${d}</span>
-                  </div>
-                `).join('')}
-              </div>
-              ${exp.keyMetrics ? `
-              <div class="exp-metrics">
-                <div class="exp-metrics-label">Key Achievements</div>
-                <div class="exp-metrics-list">
-                  ${exp.keyMetrics.map(m => `
-                    <div class="exp-metric">
-                      <svg class="exp-metric-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>${m}</span>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-              ` : ''}
             </div>
           </div>
         `).join('')}
       </div>
-
-      ${experiences.length > 3 ? `
-        <div class="show-more-wrap">
-          <button id="show-more-exp" class="show-more-btn">
-            Show All ${experiences.length} Roles ▾
-          </button>
-        </div>
-      ` : ''}
     </div>
   </section>
 `;
@@ -552,20 +398,8 @@ const renderApp = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  initThemeToggle();
-  initNavbar();
   initReveal();
   renderApp();
-
-  // Track CV download clicks
-  document.querySelectorAll('a[href*="cv"], a[href*="resume"], a[download]').forEach(a => {
-    a.addEventListener('click', () => trackEvent('cv_download'));
-  });
-
-  // Track CTA clicks (social links, email, external links)
-  document.querySelectorAll('.social-link, .footer-links a, a[target="_blank"]').forEach(a => {
-    a.addEventListener('click', () => trackEvent('cta_click', { target: a.href?.split('/').pop() || a.textContent.trim() }));
-  });
 
   // Book modal (must be after renderApp so DOM exists)
   const books = {
