@@ -7,14 +7,14 @@ const experiences = [
     title: "Product Consultant",
     company: "Partis",
     logo: "/logos/partis.png",
-    period: "June 2026 – Present",
+    period: "Jun 2026 – Present",
     current: true,
   },
   {
     title: "Chief Product Officer",
     company: "Corwyn (by Oddin.gg)",
     logo: "/logos/oddin.png",
-    period: "April 2025 – June 2026",
+    period: "Apr 2025 – Jun 2026",
   },
   {
     title: "Chief Product Officer",
@@ -26,7 +26,7 @@ const experiences = [
     title: "Principal Product Manager & People Lead",
     company: "Betsson Group",
     logo: "/logos/betsson.png",
-    period: "Sep 2020 – Apr 2024",
+    period: "Jan 2021 – Apr 2024",
   },
   {
     title: "Head of Sportsbook",
