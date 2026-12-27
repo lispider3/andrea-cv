@@ -4,10 +4,10 @@ import './style.css';
 // ============ DATA ============
 const experiences = [
   {
-    title: "Product Consultant",
-    company: "Partis",
-    logo: "/logos/partis.png",
-    period: "Jun 2026 – Present",
+    title: "Product Management Consultant",
+    company: "ViaBet (Viaplay & Veikkaus)",
+    logo: "/logos/viabet.png",
+    period: "Jul 2026 – Present",
     current: true,
   },
   {
@@ -233,7 +233,7 @@ const renderOffTrack = () => `
           </div>
           <div class="offtrack-panel-body">
             <div class="edu-item">
-              <div class="edu-degree">BSc Physical Education (Sports)</div>
+              <div class="edu-degree">B.Ed Sports</div>
               <div class="edu-meta">University of Malta · 2008 – 2012</div>
             </div>
             <div class="edu-item">
