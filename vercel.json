@@ -51,6 +51,10 @@
     {
       "source": "/travel/(.*)",
       "destination": "/travel/index.html"
+    },
+    {
+      "source": "/training/(.*)",
+      "destination": "/training/index.html"
     }
   ],
   "headers": [

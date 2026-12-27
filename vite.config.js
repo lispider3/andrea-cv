@@ -18,6 +18,7 @@ export default defineConfig({
         'ferrari': resolve(__dirname, 'ferrari/index.html'),
         'europe': resolve(__dirname, 'europe/index.html'),
         'travel': resolve(__dirname, 'travel/index.html'),
+        'training': resolve(__dirname, 'training/index.html'),
       },
     },
   },
